@@ -14,6 +14,10 @@ class BPE:
         self.merges = {}  # (id, id) -> new id, in the order they were learned
         self.vocab = {}   # id -> the bytes that token stands for
 
+    @property
+    def vocab_size(self):
+        return len(self.vocab)
+
     def stats(self, ids):
         """Count how often each adjacent pair of ids occurs."""
         count = {}
